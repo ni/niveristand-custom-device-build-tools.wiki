@@ -291,7 +291,6 @@ The package stage requires a `type` to be defined, although there is currently o
 Key | Description | Required
 -|-|-
 `type`| file extension of the final package | **YES**
-`name`| file name of the package without the file extension | **YES**
 
 ##### nipkg
 The nipkg package type builds a package the can be installed through NI Package Manager (NIPM). NIPM must be installed on the build machine in order to build this type.
@@ -299,26 +298,17 @@ The nipkg package type builds a package the can be installed through NI Package 
 ###### Suported Keys
 Key | Description | Required
 -|-|-
-`version` | version of the package  | **YES**
-`maintainer` | name of the developer responsible for developing the package | **YES**
-`description` | text displayed in NIPM describing the contents of the package | **YES**
-`homepage` | URL for package documentation | **YES**
-`display_name` | text displayed in NIPM as the name for the package | **YES**
-`eula_dependency` | dependencies required for licensing | **NO**
-`dependencies` | array of other packages on which this package depends | **NO**
+`payload_dir` | location of files to be packaged | **YES**
+`install_destination` | location where packaged files should be installed | **YES**
+`<lvVersion>_install_destination` | location where packaged files should be installed if building with the supplied lvVersion | **NO**
 
 ###### Example
 ```
 [package]
 type = 'nipkg'
-name = 'my-package'
-version = '1.0'
-maintainer = 'Some Developer (some.developer@mydomain.com)'
-description = 'NIPKG for the my-package component. Installs all needed items.'
-homepage = 'www.mydomain.com'
-display_name = 'My Awesome Package'
-eula_dependency = 'eula-pkg'
-dependencies = ['pkg1', 'pkg2']
+payload_dir = 'Built'
+install_destination = 'documents\National Instruments\NI VeriStand {veristand_version}\Custom Devices'
+2016_install_destination = 'documents\\National Instruments\\NI VeriStand {veristand_version}\\Custom Devices\\SLSC Plug-ins'
 ```
 
 ### Notes
